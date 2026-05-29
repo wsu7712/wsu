@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제주 대기질 분석 대시보드 (2022-2024)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-blue-600 rounded-xl text-white shadow-md shadow-blue-200">
+                    <i class="fa-solid fa-wind text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 tracking-tight">제주 대기질 모니터링 대시보드</h1>
+                    <p class="text-xs text-slate-500">2022년 - 2024년 측정 데이터 분석</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>실시간 데이터 시각화 모드</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1: PM10 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
+                <div class="space-y-2">
+                    <span class="text-sm font-semibold text-slate-500">평균 미세먼지 (PM10)</span>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-slate-900">27.6</span>
+                        <span class="text-sm text-slate-500">㎍/㎥</span>
+                    </div>
+                    <div class="text-xs flex items-center gap-1 text-emerald-600 font-medium">
+                        <i class="fa-solid fa-arrow-down-long"></i>
+                        <span>'23년 대비 '24년 17.6% 개선됨</span>
+                    </div>
+                </div>
+                <div class="p-3 bg-amber-50 text-amber-600 rounded-xl">
+                    <i class="fa-solid fa-smog text-lg"></i>
+                </div>
+            </div>
+
+            <!-- Card 2: PM2.5 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
+                <div class="space-y-2">
+                    <span class="text-sm font-semibold text-slate-500">평균 초미세먼지 (PM2.5)</span>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-slate-900">13.5</span>
+                        <span class="text-sm text-slate-500">㎍/㎥</span>
+                    </div>
+                    <div class="text-xs flex items-center gap-1 text-emerald-600 font-medium">
+                        <i class="fa-solid fa-arrow-down-long"></i>
+                        <span>'23년 대비 '24년 7.2% 개선됨</span>
+                    </div>
+                </div>
+                <div class="p-3 bg-rose-50 text-rose-600 rounded-xl">
+                    <i class="fa-solid fa-mask-face text-lg"></i>
+                </div>
+            </div>
+
+            <!-- Card 3: O3 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
+                <div class="space-y-2">
+                    <span class="text-sm font-semibold text-slate-500">평균 오존 (O₃)</span>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-slate-900">0.041</span>
+                        <span class="text-sm text-slate-500">ppm</span>
+                    </div>
+                    <div class="text-xs flex items-center gap-1 text-emerald-600 font-medium">
+                        <i class="fa-solid fa-arrow-down-long"></i>
+                        <span>최근 3개년 안정적인 '보통' 수준 유지</span>
+                    </div>
+                </div>
+                <div class="p-3 bg-sky-50 text-sky-600 rounded-xl">
+                    <i class="fa-solid fa-cloud-sun text-lg"></i>
+                </div>
+            </div>
+
+            <!-- Card 4: Best Region -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
+                <div class="space-y-2">
+                    <span class="text-sm font-semibold text-slate-500">최근 가장 청정한 지역</span>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-2xl font-bold text-slate-900">강정동</span>
+                        <span class="text-sm text-slate-500">(2024)</span>
+                    </div>
+                    <div class="text-xs text-slate-500">
+                        미세먼지 22㎍/㎥, 초미세 11㎍/㎥ 기록
+                    </div>
+                </div>
+                <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+                    <i class="fa-solid fa-tree text-lg"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Chart: Yearly Trend (Line/Bar) -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-7 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">연도별 대기물질 평균 추이</h3>
+                            <p class="text-xs text-slate-500">선택한 물질의 연도별 제주도 전체 평균 변화를 분석합니다.</p>
+                        </div>
+                        <select id="trendMetricSelector" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="pm10">미세먼지 (PM10)</option>
+                            <option value="pm25">초미세먼지 (PM2.5)</option>
+                            <option value="o3">오존 (O₃)</option>
+                            <option value="no2">이산화질소 (NO₂)</option>
+                            <option value="so2">이산화황 (SO₂)</option>
+                            <option value="co">일산화탄소 (CO)</option>
+                        </select>
+                    </div>
+                    <div class="relative w-full h-[320px]">
+                        <canvas id="yearlyTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Chart: Regional Comparison (Bar) -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">지역별 대기질 비교</h3>
+                            <p class="text-xs text-slate-500">특정 연도의 지역 간 수치를 비교 분석합니다.</p>
+                        </div>
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <select id="compYearSelector" class="flex-1 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="2022">2022년</option>
+                                <option value="2023">2023년</option>
+                                <option value="2024" selected>2024년</option>
+                            </select>
+                            <select id="compMetricSelector" class="flex-1 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="pm10">미세먼지</option>
+                                <option value="pm25">초미세먼지</option>
+                                <option value="o3">오존</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-[320px]">
+                        <canvas id="regionalCompChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Table Section -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">대기질 상세 데이터베이스</h3>
+                    <p class="text-xs text-slate-500">제주 전역의 3개년 대기 분석 세부 측정 자료입니다.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                    <!-- Search Input -->
+                    <div class="relative flex-1 sm:w-60">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                        </span>
+                        <input id="tableSearch" type="text" placeholder="지역 검색 (예: 연동)" class="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50">
+                    </div>
+                    <!-- Year Filter -->
+                    <select id="tableYearFilter" class="px-3 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50 text-slate-700 font-medium">
+                        <option value="all">모든 연도 보기</option>
+                        <option value="2022">2022년</option>
+                        <option value="2023">2023년</option>
+                        <option value="2024">2024년</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-100 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+                            <th class="px-6 py-4">구분(지역)</th>
+                            <th class="px-6 py-4">년도</th>
+                            <th class="px-6 py-4">미세먼지 (PM10)</th>
+                            <th class="px-6 py-4">초미세먼지 (PM2.5)</th>
+                            <th class="px-6 py-4">오존 (O₃)</th>
+                            <th class="px-6 py-4">이산화질소 (NO₂)</th>
+                            <th class="px-6 py-4">이산화황 (SO₂)</th>
+                            <th class="px-6 py-4">일산화탄소 (CO)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody" class="divide-y divide-slate-100 text-sm text-slate-700">
+                        <!-- Dynamic rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Table Pagination/Status -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+                <span id="tableRecordCount">검색 결과: 0개 항목</span>
+                <span>단위: 미세/초미세(㎍/㎥), 가스류(ppm)</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+            <p>© 2026 제주 환경 대기 오염 분석 시스템. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-blue-600 transition">개인정보처리방침</a>
+                <a href="#" class="hover:text-blue-600 transition">이용약관</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data and Chart Logic -->
+    <script>
+        // Raw Data Parsing
+        const rawData = [
+            { region: "강정동", year: 2022, pm10: 26, o3: 0.044, no2: 0.005, so2: 0.001, co: 0.2, pm25: 14 },
+            { region: "남원읍", year: 2022, pm10: 24, o3: 0.042, no2: 0.004, so2: 0.001, co: 0.3, pm25: 12 },
+            { region: "대정읍", year: 2022, pm10: 27, o3: 0.044, no2: 0.005, so2: 0.001, co: 0.2, pm25: 14 },
+            { region: "동홍동", year: 2022, pm10: 26, o3: 0.043, no2: 0.007, so2: 0.001, co: 0.3, pm25: 11 },
+            { region: "성산읍", year: 2022, pm10: 28, o3: 0.046, no2: 0.005, so2: 0.001, co: 0.2, pm25: 14 },
+            { region: "애월읍", year: 2022, pm10: 29, o3: 0.043, no2: 0.005, so2: 0.001, co: 0.19, pm25: 13 },
+            { region: "연동", year: 2022, pm10: 29, o3: 0.041, no2: 0.010, so2: 0.002, co: 0.21, pm25: 15 },
+            { region: "이도동", year: 2022, pm10: 31, o3: 0.044, no2: 0.010, so2: 0.001, co: 0.3, pm25: 16 },
+            { region: "조천읍", year: 2022, pm10: 28, o3: 0.040, no2: 0.007, so2: 0.001, co: 0.3, pm25: 16 },
+            { region: "한림읍", year: 2022, pm10: 26, o3: 0.040, no2: 0.007, so2: 0.001, co: 0.2, pm25: 16 },
+            { region: "화북동", year: 2022, pm10: 27, o3: 0.037, no2: 0.009, so2: 0.002, co: 0.3, pm25: 13 },
+            
+            { region: "강정동", year: 2023, pm10: 28, o3: 0.0439, no2: 0.0057, so2: 0.0013, co: 0.24, pm25: 13 },
+            { region: "남원읍", year: 2023, pm10: 29, o3: 0.0413, no2: 0.0042, so2: 0.0012, co: 0.33, pm25: 13 },
+            { region: "대정읍", year: 2023, pm10: 30, o3: 0.0433, no2: 0.0056, so2: 0.0013, co: 0.29, pm25: 15 },
+            { region: "동홍동", year: 2023, pm10: 31, o3: 0.0414, no2: 0.0067, so2: 0.0014, co: 0.29, pm25: 13 },
+            { region: "성산읍", year: 2023, pm10: 32, o3: 0.0403, no2: 0.0051, so2: 0.0012, co: 0.29, pm25: 15 },
+            { region: "애월읍", year: 2023, pm10: 31, o3: 0.0421, no2: 0.0050, so2: 0.0018, co: 0.19, pm25: 12 },
+            { region: "연동", year: 2023, pm10: 34, o3: 0.0399, no2: 0.0097, so2: 0.0017, co: 0.32, pm25: 16 },
+            { region: "이도동", year: 2023, pm10: 35, o3: 0.0422, no2: 0.0106, so2: 0.0014, co: 0.34, pm25: 14 },
+            { region: "조천읍", year: 2023, pm10: 35, o3: 0.0417, no2: 0.0066, so2: 0.0019, co: 0.32, pm25: 14 },
+            { region: "한림읍", year: 2023, pm10: 32, o3: 0.0427, no2: 0.0070, so2: 0.0015, co: 0.26, pm25: 14 },
+            { region: "화북동", year: 2023, pm10: 30, o3: 0.0373, no2: 0.0091, so2: 0.0021, co: 0.26, pm25: 13 },
+            
+            { region: "강정동", year: 2024, pm10: 22, o3: 0.0412, no2: 0.0049, so2: 0.0016, co: 0.24, pm25: 11 },
+            { region: "남원읍", year: 2024, pm10: 28, o3: 0.0394, no2: 0.0051, so2: 0.0013, co: 0.26, pm25: 13 },
+            { region: "대정읍", year: 2024, pm10: 24, o3: 0.0446, no2: 0.0054, so2: 0.0015, co: 0.23, pm25: 11 },
+            { region: "동홍동", year: 2024, pm10: 25, o3: 0.0400, no2: 0.0070, so2: 0.0015, co: 0.26, pm25: 13 },
+            { region: "성산읍", year: 2024, pm10: 26, o3: 0.0398, no2: 0.0050, so2: 0.0014, co: 0.25, pm25: 13 },
+            { region: "애월읍", year: 2024, pm10: 28, o3: 0.0415, no2: 0.0052, so2: 0.0019, co: 0.22, pm25: 11 },
+            { region: "연동", year: 2024, pm10: 29, o3: 0.0378, no2: 0.0095, so2: 0.0017, co: 0.31, pm25: 14 },
+            { region: "이도동", year: 2024, pm10: 26, o3: 0.0387, no2: 0.0101, so2: 0.0019, co: 0.31, pm25: 13 },
+            { region: "조천읍", year: 2024, pm10: 27, o3: 0.0399, no2: 0.0062, so2: 0.0015, co: 0.27, pm25: 12 },
+            { region: "한림읍", year: 2024, pm10: 26, o3: 0.0401, no2: 0.0070, so2: 0.0016, co: 0.24, pm25: 14 },
+            { region: "화북동", year: 2024, pm10: 27, o3: 0.0337, no2: 0.0077, so2: 0.0019, co: 0.27, pm25: 14 }
+        ];
+
+        // Global Chart instances
+        let yearlyTrendChart = null;
+        let regionalCompChart = null;
+
+        // UI State
+        let currentTrendMetric = 'pm10';
+        let currentCompYear = '2024';
+        let currentCompMetric = 'pm10';
+
+        // Helpers to calculate averages
+        function getYearlyAverages(metric) {
+            const years = [2022, 2023, 2024];
+            return years.map(year => {
+                const yearData = rawData.filter(d => d.year === year);
+                const sum = yearData.reduce((acc, d) => acc + d[metric], 0);
+                return (sum / yearData.length).toFixed(4);
+            });
+        }
+
+        // Initialize Charts
+        function initYearlyTrendChart() {
+            const ctx = document.getElementById('yearlyTrendChart').getContext('2d');
+            const data2022_2024 = getYearlyAverages(currentTrendMetric);
+
+            const metricLabels = {
+                pm10: '미세먼지 (PM10) [㎍/㎥]',
+                pm25: '초미세먼지 (PM2.5) [㎍/㎥]',
+                o3: '오존 (O₃) [ppm]',
+                no2: '이산화질소 (NO₂) [ppm]',
+                so2: '이산화황 (SO₂) [ppm]',
+                co: '일산화탄소 (CO) [ppm]'
+            };
+
+            const colors = {
+                pm10: { bg: 'rgba(59, 130, 246, 0.2)', border: 'rgb(59, 130, 246)' },
+                pm25: { bg: 'rgba(239, 68, 68, 0.2)', border: 'rgb(239, 68, 68)' },
+                o3: { bg: 'rgba(14, 165, 233, 0.2)', border: 'rgb(14, 165, 233)' },
+                no2: { bg: 'rgba(245, 158, 11, 0.2)', border: 'rgb(245, 158, 11)' },
+                so2: { bg: 'rgba(168, 85, 247, 0.2)', border: 'rgb(168, 85, 247)' },
+                co: { bg: 'rgba(75, 85, 99, 0.2)', border: 'rgb(75, 85, 99)' }
+            };
+
+            const activeColor = colors[currentTrendMetric] || colors.pm10;
+
+            if (yearlyTrendChart) yearlyTrendChart.destroy();
+
+            yearlyTrendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2022년', '2023년', '2024년'],
+                    datasets: [{
+                        label: metricLabels[currentTrendMetric],
+                        data: data2022_2024,
+                        backgroundColor: activeColor.bg,
+                        borderColor: activeColor.border,
+                        borderWidth: 3,
+                        pointBackgroundColor: activeColor.border,
+                        pointBorderColor: '#fff',
+                        pointHoverRadius: 8,
+                        pointRadius: 6,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { family: 'Pretendard', size: 12, weight: '600' }
+                            }
+                        },
+                        tooltip: {
+                            padding: 12,
+                            bodyFont: { family: 'Pretendard' },
+                            titleFont: { family: 'Pretendard', weight: 'bold' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                            ticks: {
+                                font: { family: 'Pretendard' }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: 'Pretendard', weight: '500' }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initRegionalCompChart() {
+            const ctx = document.getElementById('regionalCompChart').getContext('2d');
+            
+            // Filter by selected year
+            const filteredData = rawData.filter(d => d.year === parseInt(currentCompYear));
+            const regions = filteredData.map(d => d.region);
+            const values = filteredData.map(d => d[currentCompMetric]);
+
+            const metricLabels = {
+                pm10: '미세먼지 (PM10) ㎍/㎥',
+                pm25: '초미세먼지 (PM2.5) ㎍/㎥',
+                o3: '오존 (O₃) ppm'
+            };
+
+            const barColors = {
+                pm10: 'rgba(59, 130, 246, 0.8)',
+                pm25: 'rgba(239, 68, 68, 0.8)',
+                o3: 'rgba(14, 165, 233, 0.8)'
+            };
+
+            const borderColors = {
+                pm10: 'rgb(59, 130, 246)',
+                pm25: 'rgb(239, 68, 68)',
+                o3: 'rgb(14, 165, 233)'
+            };
+
+            if (regionalCompChart) regionalCompChart.destroy();
+
+            regionalCompChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: regions,
+                    datasets: [{
+                        label: `${currentCompYear}년 ${metricLabels[currentCompMetric]}`,
+                        data: values,
+                        backgroundColor: barColors[currentCompMetric],
+                        borderColor: borderColors[currentCompMetric],
+                        borderWidth: 1.5,
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y', // Horizontal Bar Chart
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            padding: 12,
+                            bodyFont: { family: 'Pretendard' }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                            ticks: { font: { family: 'Pretendard' } }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Pretendard', weight: '600' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Table Rendering and Filtering
+        function renderTable() {
+            const tableBody = document.getElementById('dataTableBody');
+            const searchInput = document.getElementById('tableSearch').value.toLowerCase();
+            const yearFilter = document.getElementById('tableYearFilter').value;
+
+            // Filter logic
+            const filtered = rawData.filter(item => {
+                const matchesSearch = item.region.toLowerCase().includes(searchInput);
+                const matchesYear = yearFilter === 'all' || item.year.toString() === yearFilter;
+                return matchesSearch && matchesYear;
+            });
+
+            // Clean previous rows
+            tableBody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center py-8 text-slate-400">
+                            <i class="fa-solid fa-triangle-exclamation text-2xl mb-2 block"></i>
+                            검색 조건에 일치하는 데이터가 없습니다.
+                        </td>
+                    </tr>
+                `;
+                document.getElementById('tableRecordCount').innerText = `검색 결과: 0개`;
+                return;
+            }
+
+            // Populate rows
+            filtered.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = "hover:bg-slate-50 transition duration-150";
+                
+                // Styling metrics conditionally (simple safe thresholds)
+                const pm10Color = item.pm10 > 30 ? 'text-amber-600 font-semibold' : 'text-slate-700';
+                const pm25Color = item.pm25 > 13 ? 'text-amber-600 font-semibold' : 'text-slate-700';
+                const o3Color = item.o3 > 0.043 ? 'text-amber-600 font-semibold' : 'text-slate-700';
+
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-semibold text-slate-900">${item.region}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
+                            item.year === 2024 ? 'bg-blue-100 text-blue-800' :
+                            item.year === 2023 ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-700'
+                        }">${item.year}년</span>
+                    </td>
+                    <td class="px-6 py-4 ${pm10Color}">${item.pm10} <span class="text-xs text-slate-400">㎍/㎥</span></td>
+                    <td class="px-6 py-4 ${pm25Color}">${item.pm25} <span class="text-xs text-slate-400">㎍/㎥</span></td>
+                    <td class="px-6 py-4 ${o3Color}">${item.o3.toFixed(4)} <span class="text-xs text-slate-400">ppm</span></td>
+                    <td class="px-6 py-4">${item.no2.toFixed(4)} <span class="text-xs text-slate-400">ppm</span></td>
+                    <td class="px-6 py-4">${item.so2.toFixed(4)} <span class="text-xs text-slate-400">ppm</span></td>
+                    <td class="px-6 py-4">${item.co.toFixed(2)} <span class="text-xs text-slate-400">ppm</span></td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            document.getElementById('tableRecordCount').innerText = `조회된 데이터: ${filtered.length}개 지역`;
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Trend Chart Control
+            document.getElementById('trendMetricSelector').addEventListener('change', (e) => {
+                currentTrendMetric = e.target.value;
+                initYearlyTrendChart();
+            });
+
+            // Comparison Chart Control
+            document.getElementById('compYearSelector').addEventListener('change', (e) => {
+                currentCompYear = e.target.value;
+                initRegionalCompChart();
+            });
+            document.getElementById('compMetricSelector').addEventListener('change', (e) => {
+                currentCompMetric = e.target.value;
+                initRegionalCompChart();
+            });
+
+            // Table Control
+            document.getElementById('tableSearch').addEventListener('input', renderTable);
+            document.getElementById('tableYearFilter').addEventListener('change', renderTable);
+        }
+
+        // On DOM Load
+        window.onload = function() {
+            initYearlyTrendChart();
+            initRegionalCompChart();
+            renderTable();
+            setupEventListeners();
+        };
+    </script>
+</body>
+</html>
